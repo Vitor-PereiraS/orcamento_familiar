@@ -2,60 +2,91 @@ package entity;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
+import javax.persistence.Table;
 
 import enums.EscopoEnum;
-
 import enums.FormaPagamentoEnum;
-
 import enums.NaturezaEnum;
 
 @Entity
+@Table(name = "TB_LANCAMENTO ")
 public class Lancamento implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "lancamento_seq_gen")
-	@SequenceGenerator(name = "lancamento_seq_gen", sequenceName = "lancamento_id", allocationSize = 1)
+	@SequenceGenerator(name = "lancamento_seq_gen", sequenceName = "SQ_LANCAMENTO ", allocationSize = 1)
+	@Column(name = "ID_LANCAMENTO")
 	private Long id;
+	
+	@ManyToOne(fetch = FetchType.LAZY) // LAZY evita carregar o usuário sem necessidade
+    @JoinColumn(name = "ID_USUARIO", nullable = false)
 	private Usuario usuario;
+	
+	@Column(name = "TP_NATUREZA")
 	private NaturezaEnum natureza;
+	@Column(name = "TP_FORMA_PAGAMENTO")
 	private FormaPagamentoEnum formaPagamento;
+	@Column(name = "TP_ESCOPO")
 	private EscopoEnum escopo;
+	
+	@Column(name = "DS_TITULO")
 	private String titulo;
+	@Column(name = "VL_LANCAMENTO ")
 	private BigDecimal valorLancamento;
+	@Column(name = "DS_DESCRICAO")
 	private String descricao;
+	@Column(name = "DT_LANCAMENTO")
 	private LocalDateTime dataLancamento;
+	@Column(name = "DT_EFETIVACAO")
 	private LocalDateTime dataEfetivacao;
+	@Column(name = "NR_VERSAO")
 	private Integer versao;
+	@Column(name = "FL_ATIVO")
+	private boolean ativo;
+	@Column(name = "DT_CRIACAO")
 	private LocalDateTime dataCriacao;
+	@Column(name = "DT_ALTERACAO")
 	private LocalDateTime dataAlteracao;
+	
+	@ManyToOne(fetch = FetchType.LAZY) // LAZY evita carregar o usuário sem necessidade
+    @JoinColumn(name = "ID_USUARIO_ALTERACAO", nullable = false)
 	private Usuario usuario_alteracao;
 
+	@OneToMany(mappedBy = "lancamento", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Anexo> anexos = new ArrayList<>();
 
-	public Lancamento(Long id, Usuario usuario, NaturezaEnum natureza, FormaPagamentoEnum formaPagamento, EscopoEnum escopo,
-			String titulo, BigDecimal valorLancamento, Integer versao) {
+	public Lancamento(Usuario usuario, NaturezaEnum natureza, FormaPagamentoEnum formaPagamento, EscopoEnum escopo,
+			String titulo, BigDecimal valorLancamento) {
 		super();
-		this.id = id;
 		this.usuario = usuario;
 		this.natureza = natureza;
 		this.formaPagamento = formaPagamento;
 		this.escopo = escopo;
 		this.titulo = titulo;
 		this.valorLancamento = valorLancamento;
-		this.versao = versao;
+		this.ativo = true;
+		this.dataCriacao = LocalDateTime.ofInstant(Instant.now(), ZoneId.of("America/Sao_Paulo"));
 	}
-
+	
 	@Override
 	public int hashCode() {
 		final int prime = 31;
@@ -192,5 +223,14 @@ public class Lancamento implements Serializable {
 	public void setDataAlteracao(LocalDateTime dataAlteracao) {
 		this.dataAlteracao = dataAlteracao;
 	}
+
+	public boolean isAtivo() {
+		return ativo;
+	}
+
+	public void setAtivo(boolean ativo) {
+		this.ativo = ativo;
+	}
+
 
 }

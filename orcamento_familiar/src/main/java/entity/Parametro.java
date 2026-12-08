@@ -5,61 +5,67 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
+import javax.persistence.Table;
 
 @Entity
+@Table(name = "TB_PARAMETRO")
 public class Parametro implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "parametro_seq_gen")
-	@SequenceGenerator(name = "parametro_seq_gen", sequenceName = "parametro_id", allocationSize = 1)
+	@SequenceGenerator(name = "parametro_seq_gen", sequenceName = "ID_PARAMETRO", allocationSize = 1)
+	@Column(name = "ID_PARAMETRO")
 	private Long id;
+	@Column(name = "VL_LIMITE_MINIMO_COMUM")
 	private BigDecimal valorLimiteMinimoComum;
+	@Column(name = "VL_LIMITE_MINIMO_PESSOAL")
 	private BigDecimal valorLimiteMinimoPessoal;
-	private Integer quantidadeMaxAnexos;
-	private Integer tamanhoMaxKb;
-	private List<String> tiposPermitidos;
-	private Boolean AnexoObrigDespesa;
+	@Column(name = "NR_VERSAO")
 	private Integer versao;
+	@Column(name = "FL_ATIVO")
+	private boolean ativo;
+	@Column(name = "DT_ALTERACAO")
 	private LocalDateTime dataAleteracao;
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "ID_USUARIO_ALTERACAO")
 	private Usuario usuarioAlteracao;
 	
-	public Parametro(Long id, BigDecimal valorLimiteMinimoComum, BigDecimal valorLimiteMinimoPessoal,
-			Integer quantidadeMaxAnexos, Integer tamanhoMaxKb, List<String> tiposPermitidos, Boolean anexoObrigDespesa,
-			Integer versao) {
+	
+	public Parametro(BigDecimal valorLimiteMinimoComum, BigDecimal valorLimiteMinimoPessoal, Integer versao,
+			Usuario usuarioAlteracao) {
 		super();
-		this.id = id;
 		this.valorLimiteMinimoComum = valorLimiteMinimoComum;
 		this.valorLimiteMinimoPessoal = valorLimiteMinimoPessoal;
-		this.quantidadeMaxAnexos = quantidadeMaxAnexos;
-		this.tamanhoMaxKb = tamanhoMaxKb;
-		this.tiposPermitidos = tiposPermitidos;
-		AnexoObrigDespesa = anexoObrigDespesa;
-		this.versao = versao;
+		this.versao = 0;
+		this.usuarioAlteracao = usuarioAlteracao;
+		this.ativo = true;
 	}
+
+	
+	
+
 
 	@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((AnexoObrigDespesa == null) ? 0 : AnexoObrigDespesa.hashCode());
-		result = prime * result + ((dataAleteracao == null) ? 0 : dataAleteracao.hashCode());
 		result = prime * result + ((id == null) ? 0 : id.hashCode());
-		result = prime * result + ((quantidadeMaxAnexos == null) ? 0 : quantidadeMaxAnexos.hashCode());
-		result = prime * result + ((tamanhoMaxKb == null) ? 0 : tamanhoMaxKb.hashCode());
-		result = prime * result + ((tiposPermitidos == null) ? 0 : tiposPermitidos.hashCode());
-		result = prime * result + ((usuarioAlteracao == null) ? 0 : usuarioAlteracao.hashCode());
-		result = prime * result + ((valorLimiteMinimoComum == null) ? 0 : valorLimiteMinimoComum.hashCode());
-		result = prime * result + ((valorLimiteMinimoPessoal == null) ? 0 : valorLimiteMinimoPessoal.hashCode());
 		result = prime * result + ((versao == null) ? 0 : versao.hashCode());
 		return result;
 	}
+
 
 	@Override
 	public boolean equals(Object obj) {
@@ -70,50 +76,10 @@ public class Parametro implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Parametro other = (Parametro) obj;
-		if (AnexoObrigDespesa == null) {
-			if (other.AnexoObrigDespesa != null)
-				return false;
-		} else if (!AnexoObrigDespesa.equals(other.AnexoObrigDespesa))
-			return false;
-		if (dataAleteracao == null) {
-			if (other.dataAleteracao != null)
-				return false;
-		} else if (!dataAleteracao.equals(other.dataAleteracao))
-			return false;
 		if (id == null) {
 			if (other.id != null)
 				return false;
 		} else if (!id.equals(other.id))
-			return false;
-		if (quantidadeMaxAnexos == null) {
-			if (other.quantidadeMaxAnexos != null)
-				return false;
-		} else if (!quantidadeMaxAnexos.equals(other.quantidadeMaxAnexos))
-			return false;
-		if (tamanhoMaxKb == null) {
-			if (other.tamanhoMaxKb != null)
-				return false;
-		} else if (!tamanhoMaxKb.equals(other.tamanhoMaxKb))
-			return false;
-		if (tiposPermitidos == null) {
-			if (other.tiposPermitidos != null)
-				return false;
-		} else if (!tiposPermitidos.equals(other.tiposPermitidos))
-			return false;
-		if (usuarioAlteracao == null) {
-			if (other.usuarioAlteracao != null)
-				return false;
-		} else if (!usuarioAlteracao.equals(other.usuarioAlteracao))
-			return false;
-		if (valorLimiteMinimoComum == null) {
-			if (other.valorLimiteMinimoComum != null)
-				return false;
-		} else if (!valorLimiteMinimoComum.equals(other.valorLimiteMinimoComum))
-			return false;
-		if (valorLimiteMinimoPessoal == null) {
-			if (other.valorLimiteMinimoPessoal != null)
-				return false;
-		} else if (!valorLimiteMinimoPessoal.equals(other.valorLimiteMinimoPessoal))
 			return false;
 		if (versao == null) {
 			if (other.versao != null)
@@ -122,6 +88,78 @@ public class Parametro implements Serializable {
 			return false;
 		return true;
 	}
-		
+
+
+
+
+
+	public Long getId() {
+		return id;
+	}
+
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+
+	public BigDecimal getValorLimiteMinimoComum() {
+		return valorLimiteMinimoComum;
+	}
+
+
+	public void setValorLimiteMinimoComum(BigDecimal valorLimiteMinimoComum) {
+		this.valorLimiteMinimoComum = valorLimiteMinimoComum;
+	}
+
+
+	public BigDecimal getValorLimiteMinimoPessoal() {
+		return valorLimiteMinimoPessoal;
+	}
+
+
+	public void setValorLimiteMinimoPessoal(BigDecimal valorLimiteMinimoPessoal) {
+		this.valorLimiteMinimoPessoal = valorLimiteMinimoPessoal;
+	}
+
+
+	public Integer getVersao() {
+		return versao;
+	}
+
+
+	public void setVersao(Integer versao) {
+		this.versao = versao;
+	}
+
+
+	public boolean isAtivo() {
+		return ativo;
+	}
+
+
+	public void setAtivo(boolean ativo) {
+		this.ativo = ativo;
+	}
+
+
+	public LocalDateTime getDataAleteracao() {
+		return dataAleteracao;
+	}
+
+
+	public void setDataAleteracao(LocalDateTime dataAleteracao) {
+		this.dataAleteracao = dataAleteracao;
+	}
+
+
+	public Usuario getUsuarioAlteracao() {
+		return usuarioAlteracao;
+	}
+
+
+	public void setUsuarioAlteracao(Usuario usuarioAlteracao) {
+		this.usuarioAlteracao = usuarioAlteracao;
+	}	
 	
 }

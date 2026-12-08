@@ -1,0 +1,110 @@
+.formPrincipal {
+	width: 100%;
+	border: 2px solid #cccccc;
+	border-radius: 5px;
+	padding: 10px;
+	box-sizing: border-box;
+}
+
+.panelCreditoGeral {
+	width: 100%;
+	padding: 20px;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(2, 1fr);
+	justify-content: space-between;
+	box-sizing: border-box;
+}
+
+.panelCreditoFilho {
+	display: flex;
+	flex-direction: column;
+	border: 2px solid #cccccc;
+	border-radius: 5px;
+	padding: 10px;
+	gap: 5px;
+}
+
+.divPanelCreditoFilho {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.panelAnexo {
+	border: none;
+	padding: 0px;
+	margin: 0px
+}
+
+.outputPanelAnexoFora {
+	width: 100%;
+	border: 2px solid #cccccc;
+	border-radius: 5px;
+	padding: 10px;
+	box-sizing: border-box;
+}
+
+.outputPanelAnexoGeral {
+	width: 100%;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(2, 1fr);
+	box-sizing: border-box;
+	margin-bottom: 10px;
+}
+
+.outputPanelAnexoFilho {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+
+
+.divOutputPanelAnexoFilho {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(2, 1fr);
+}
+
+.painelBotao{
+	display: grid;
+	gap:10px;
+	margin-left: 20px;
+	margin-right: 55%;
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.botoes {
+	height: 40px;
+}
+
+
+
+/* Transforma cada célula da tabela do PrimeFaces em um bloco flexível centralizado */
+.checkbox-alinhado td {
+	display: inline-flex;
+	align-items: center;
+	margin-right: 1px; /* Espaço entre uma opção e outra */
+	padding: 0;
+}
+
+/* Remove margens internas do PrimeFaces que empurram a caixinha */
+.checkbox-alinhado .ui-chkbox {
+	margin: 0 6px 0 0 !important;
+	display: inline-flex;
+	align-items: center;
+}
+
+/* Zera a margem do texto e ajusta a altura da linha */
+.checkbox-alinhado label {
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 1 !important;
+	cursor: pointer;
+}
+
+.ui-panel-content ui-widget-content {
+	padding-left: 0em;
+}

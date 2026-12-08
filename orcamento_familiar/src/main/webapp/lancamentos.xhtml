@@ -2,181 +2,33 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:h="http://xmlns.jcp.org/jsf/html"
 	xmlns:f="http://xmlns.jcp.org/jsf/core"
-	xmlns:p="http://primefaces.org/ui" >
+	xmlns:p="http://primefaces.org/ui">
 
 <h:head>
 	<title>Lista de lancamentos</title>
-
-	<style>
-		* {
-	  margin: 0;
-	  padding: 0;
-	  box-sizing: border-box;
-	}
-		
-		html, body {
-	  margin: 0;
-	  padding: 0;
-	  width: 100%;
-	  height: 100%;
-	}
-		
-		/* Faz o fundo do menubar encostar nas bordas da tela */
-	.menubar-full {
-	  width: 100%;
-	  padding: 20px;
-	  border-radius: 0 !important; /* Remove cantos arredondados padrão do tema */
-	  border-left: none !important;
-	  border-right: none !important;
-	  padding: 15px 0 !important; /* Espaçamento vertical (substitui o padding: 20px) */
-	}
-	
-	/* Limita e centraliza apenas os itens (links e botão Sair) dentro do menu */
-	.menubar-full > .ui-menu-list {
-	  max-width: 1300px; /* Use a mesma largura do seu .container */
-	  margin: 0 auto !important;
-	  padding: 0 20px;   /* Mesmo respiro lateral do seu .container */
-	  box-sizing: border-box;
-	  display: flex;
-	  align-items: center;
-	}
-	
-	/* Empurra o botão "Sair" (facet options) para a extrema direita do container */
-	.menubar-full .ui-menubar-options {
-	  margin-left: auto;
-	}
-		
-	.container {
-	  width: 100%;
-	  max-width: 1300px; /* Largura máxima em telas grandes */
-	  margin: 0 auto;    /* Centraliza o container na horizontal */
-	  padding: 0 20px;   /* Dá um respiro nas bordas em telas menores (celular) */
-	  box-sizing: border-box; /* Garante que o padding não estoure a largura de 100% */
-	}
-		
-	.filtrados {
-		border: 2px solid #cccccc;
-		border-radius: 5px;
-		padding: 20px;
-		box-sizing: border-box;
-	}
-	
-	.filtro {
-		display: flex;
-		flex-direction: row;
-		box-sizing: border-box;
-		gap: 20px;
-		width: 100%;
-		
-		flex-wrap: wrap;
-	}
-	
-	.divDialog {
-		display: flex;
-		flex-direction: column;
-		box-sizing: border-box;
-		gap: 5px;
-	}
-	
-	.divDialogColunas {
-		display: flex;
-		box-sizing: border-box;
-		gap: 20px;
-	}
-	
-	.primeira-maiuscula {
-		display: inline-block;
-		text-transform: lowercase;
-	}
-	
-	.primeira-maiuscula::first-letter {
-		text-transform: uppercase;
-	}
-
-/* Ajusta a largura do componente inteiro */
-    .ui-fileupload {
-        width: 100% !important;
-        box-sizing: border-box;
-    }
-
-    .ui-fileupload-content {
-        padding: 8px !important;
-        overflow: hidden;
-    }
-
-    /* Transforma a tabela interna em bloco responsivo */
-    .ui-fileupload-files,
-    .ui-fileupload-files tbody {
-        display: block;
-        width: 100% !important;
-    }
-
-    /* Organiza cada arquivo selecionado em uma linha flexível e alinhada */
-    .ui-fileupload-row {
-        display: flex !important;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        width: 100%;
-        padding: 4px 0;
-        border-bottom: 1px solid #eee;
-    }
-
-    /* Remove padding padrão das células */
-    .ui-fileupload-row > td {
-        padding: 0 !important;
-        display: block;
-    }
-
-    /* Esconde a 1ª célula (miniatura vazia que ocupa espaço à toa) */
-    .ui-fileupload-row > td:first-child {
-        display: none !important;
-    }
-
-    /* 2ª célula: Nome do arquivo com reticências (...) sem quebrar linha */
-    .ui-fileupload-row > td:nth-child(2) {
-        flex: 1;
-        min-width: 0; /* Essencial para o ellipsis funcionar dentro do flex */
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: 12px;
-    }
-
-    /* 3ª célula: Tamanho do arquivo (ex: 246.7 KB) */
-    .ui-fileupload-row > td:nth-child(3) {
-        white-space: nowrap;
-        font-size: 11px;
-        color: #666;
-    }
-
-    /* 4ª célula: Esconde a barra de progresso gigante que estava vazando */
-    .ui-fileupload-progress,
-    .ui-fileupload-row > td:nth-child(4) {
-        display: none !important;
-    }
-
-    /* 5ª célula: Botão 'X' de remover */
-    .ui-fileupload-row > td:nth-child(5) {
-        flex-shrink: 0;
-    }
-    }
-</style>
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="global.css" />
+		<h:outputStylesheet library="css" name="lancamento.css" />
+	</f:facet>
 </h:head>
-<h:body >
+<h:body>
 	<header>
 
-		<h:form id="menuForm" style="margin: 0px;"  >
-			<p:menubar styleClass="menubar-full" >
+		<h:form id="menuForm" styleClass="form-topo">
+			<p:menubar styleClass="menubar-full">
 
 				<p:menuitem value="Lançamentos" outcome="/lancamentos"
-					style="font-weight: bold;" />
+					styleClass="tituloMenuSelecionado" />
 				<p:menuitem value="Saldos" outcome="/saldos" />
 				<p:menuitem value="Parametrização" outcome="/parametrizacao" />
-		
+
 				<f:facet name="options">
-					<p:commandButton value="Sair" icon="ui-icon-extlink" action="index?faces-redirect=true" />
+					<p:outputLabel value="#{lancamentoView.usuario.nome} "
+						styleClass="nomeUsuarioMenu" />
+					<p:commandButton value="Sair" icon="ui-icon-extlink"
+						action="index?faces-redirect=true" />
 				</f:facet>
+
 			</p:menubar>
 		</h:form>
 
@@ -187,19 +39,18 @@
 
 	<p:messages id="mensagensGlobais" autoUpdate="true" closable="true"
 		showDetail="true" />
-	<h:form id="formPrincipal" styleClass="container"
-		style=" width: 100%; border: 2px solid #cccccc; border-radius: 5px; padding: 10px; box-sizing: border-box; flex-direction: row;">
+	<h:form id="formPrincipal" styleClass="container formPrincipal">
 
 
 		<!-- PAINEL DE PESQUISA CUSTOMIZADO NO INÍCIO -->
-		<h:panelGrid
-			style=" width: 100%; border: 2px solid #cccccc; border-radius: 5px; display: flex; padding: 10px; box-sizing: border-box;">
+		<h:panelGrid styleClass="painelPesquisa">
 
 			<h3>Filtros</h3>
 
-			<p:outputPanel styleClass="filtro" style="margin-bottom: 10px;">
+			<p:outputPanel styleClass="filtro">
 				<!-- Filtro datas -->
-				<p:outputPanel styleClass="filtrados">
+				<p:outputPanel styleClass="filtrados filtradosBorda"
+					style="flex: 2;">
 					<p:outputLabel value="Período " />
 					<p:calendar id="dataInicio" placeholder="data Inicio"
 						pattern="MM/yyyy" mask="true" converter="localDateConverter"
@@ -214,8 +65,7 @@
 
 
 				<!-- Filtro Natureza -->
-				<p:outputPanel styleClass="filtrados"
-					style="display: flex; align-items: center;  gap: 8px;">
+				<p:outputPanel styleClass="filtrados">
 					<p:outputLabel value="Natureza " />
 					<p:selectOneMenu label="Natureza">
 						<f:selectItem itemLabel="Todas" itemValue="#{null}"
@@ -224,8 +74,7 @@
 				</p:outputPanel>
 
 				<!-- Filtro escopo -->
-				<p:outputPanel styleClass="filtrados"
-					style="display: flex; align-items: center;  gap: 8px;">
+				<p:outputPanel styleClass="filtrados ">
 					<p:outputLabel value="Escopo " />
 					<p:selectOneMenu label="Escopo">
 
@@ -235,18 +84,16 @@
 				</p:outputPanel>
 
 				<!-- Filtro Forma -->
-				<p:outputPanel styleClass="filtrados"
-					style="display: flex; align-items: center;  gap: 8px;">
+				<p:outputPanel styleClass="filtrados">
 					<p:outputLabel value="Forma " />
 					<p:selectOneMenu label="Forma">
 						<f:selectItem itemLabel="Todas" itemValue="#{null}"
 							noSelectionOption="true" />
 					</p:selectOneMenu>
 				</p:outputPanel>
-			
+
 				<!-- Filtro Usuário -->
-				<p:outputPanel styleClass="filtrados"
-					style="display: flex; align-items: center;  gap: 8px;">
+				<p:outputPanel styleClass="filtrados ">
 					<p:outputLabel value="Usuario " />
 					<p:selectOneMenu label="Usuario">
 
@@ -256,20 +103,20 @@
 				</p:outputPanel>
 
 				<!-- Filtro Título -->
-				<p:outputPanel styleClass="filtrados">
+				<p:outputPanel styleClass="filtrados filtradosBorda">
 					<p:inputText id="valorTitulo" placeholder="Título contém..."
-						style="width: 500px;" />
+						styleClass="valorTitulo" />
 				</p:outputPanel>
 
 				<!-- Botão Pesquisar -->
-				<p:outputPanel style=" box-sizing: border-box;">
+				<p:outputPanel styleClass="outputPanelBtn">
 					<p:commandButton value="Pesquisar" update="@this"
-						style="padding: 20px; width: 200px;" />
+						styleClass="valorPesquisar" />
 				</p:outputPanel>
 				<!-- Botão Limpar -->
-				<p:outputPanel style=" box-sizing: border-box;">
+				<p:outputPanel styleClass="outputPanelBtn">
 					<p:commandButton value="Limpar" update="formPrincipal"
-						style="padding: 20px; width: 200px;" />
+						styleClass="valorPesquisar" />
 				</p:outputPanel>
 			</p:outputPanel>
 		</h:panelGrid>
@@ -278,7 +125,7 @@
 
 		<p:dataTable id="tabelaLancamento"
 			value="#{lancamentoView.lancamentos}" var="lanc" paginator="true"
-			rows="5" selection="#{lancamentoView.lancamentoSelecionado}"
+			rows="10" selection="#{lancamentoView.lancamentoSelecionado}"
 			emptyMessage="Nenhum lançamento encontrado com esses critérios"
 			paginatorPosition="bottom" sortMode="multiple" rowKey="#{lanc.id}"
 			unselectable="true" metaKeySelection="false">
@@ -321,43 +168,58 @@
 
 		<br />
 
-		<p:outputPanel id="painelBotao" layout="block">
+		<p:outputPanel id="painelBotao" layout="block"
+			styleClass="painelBotao">
 			<p:commandButton id="btnNovo" value="Novo" icon="ui-icon-pencil"
-				onclick="PF('dialogLancamento').show();" type="button" />
+				onclick="PF('dialogLancamento').show();" type="button"
+				styleClass="botoesDocs" />
 
 			<p:commandButton id="btnConsultar" value="Consultar"
 				icon="ui-icon-search" update=":formDialogLancamento"
-				oncomplete="PF('dialogLancamento').show();" />
+				oncomplete="PF('dialogLancamento').show();" styleClass="botoesDocs" />
 
 			<p:commandButton id="btnEditar" value="Editar"
 				icon="pi pi-plus-circle" update=":formDialogLancamento"
-				oncomplete="PF('dialogLancamento').show();" />
+				oncomplete="PF('dialogLancamento').show();" styleClass="botoesDocs" />
 
 			<p:commandButton id="btnDeletar" value="Excluir" icon="ui-icon-trash"
-				update=":formDialogLancamento">
+				update=":formDialogLancamento" styleClass="botoesDocs">
 				<p:confirm header="Confirmação"
 					message="Deseja realmente excluir o lancamento?"
 					icon="ui-icon-alert" />
 			</p:commandButton>
+			
+			
+	<!--
+			<p:commandButton value="Disparar Mensagem"
+				actionListener="#{lancamentoView.lancarMensagem}" />
+
+			<p:commandButton value="Disparar Mensagem com parametro"
+				actionListener="#{lancamentoView.dispararMensagem('msg_000_003_err', 'CPF')}" />
+
+			<p:commandButton value="Disparar Mensagem com 2 parametros"
+				actionListener="#{lancamentoView.dispararMensagem('msg_001_010_err', 'R$ 5.000', '2.000')}" />
+-->
 		</p:outputPanel>
+		
 	</h:form>
 
 
 	<p:dialog header="Lançamento" widgetVar="dialogLancamento" modal="true"
-		resizable="false" closeOnEscape="true" >
+		resizable="false" closeOnEscape="true">
 		<!-- Form exclusivo para os campos do novo departamento -->
 		<h:form id="formDialogLancamento" enctype="multipart/form-data">
 
 			<p:messages id="msgDialog" autoUpdate="true" />
 
-			<p:outputPanel
-				style=" width: 100%;  padding: 10px; display: flex; flex-direction: column; box-sizing: border-box;  gap: 20px; justify-content: space-between;">
+			<p:outputPanel styleClass="outPanelDialogfiltros">
 
 				<div class="divDialogColunas">
 					<!-- Natureza -->
 					<div class="divDialog">
 						<p:outputLabel for="naturza" value="Natureza" />
-						<p:selectOneMenu id="naturza" required="true">
+						<p:selectOneMenu id="naturza" required="true"
+							styleClass="widthCheia">
 							<!-- Opção padrão/placeholder -->
 							<f:selectItem itemLabel="despesa" itemValue=""
 								noSelectionOption="true" />
@@ -366,20 +228,20 @@
 					<div class="divDialog">
 						<!-- Forma -->
 						<p:outputLabel for="forma" value="Forma" />
-						<p:selectOneMenu id="forma" required="true">
+						<p:selectOneMenu id="forma" required="true"
+							styleClass="widthCheia">
 							<!-- Opção padrão/placeholder -->
 							<f:selectItem itemLabel="Débito" itemValue=""
 								noSelectionOption="true" />
 						</p:selectOneMenu>
 					</div>
-				</div>
 
-				<div class="divDialogColunas">
 
 					<div class="divDialog">
 						<!-- Escopo -->
 						<p:outputLabel for="escopo" value="Escopo" />
-						<p:selectOneMenu id="escopo" required="true">
+						<p:selectOneMenu id="escopo" required="true"
+							styleClass="widthCheia">
 							<!-- Opção padrão/placeholder -->
 							<f:selectItem itemLabel="Débito" itemValue=""
 								noSelectionOption="true" />
@@ -394,16 +256,16 @@
 					</div>
 				</div>
 
-				<div class="divDialog">
-					<!-- Título -->
-					<p:outputLabel for="titulo" value="Título:" />
-					<p:inputText id="titulo" value="Mercado do mês" required="true"
-						requiredMessage="O titulo é obrigatório!" />
+				<div class="divDialogColuna2">
+					<div class="divDialog" style="flex: 2;">
+						<!-- Título -->
+						<p:outputLabel for="titulo" value="Título:" />
+						<p:inputText id="titulo" value="Mercado do mês" required="true"
+							requiredMessage="O titulo é obrigatório!" />
 
-				</div>
-				<div class="divDialogColunas">
+					</div>
 
-					<div class="divDialog">
+					<div class="divDialog" style="flex: 1;">
 						<!-- valor -->
 						<p:outputLabel for="valor" value="Valor" />
 						<p:inputText id="valor" value="612,40" required="true"
@@ -417,7 +279,7 @@
 						</p:inputText>
 					</div>
 
-					<div class="divDialog">
+					<div class="divDialog" style="flex: 1;">
 						<!-- Data de compra -->
 						<p:outputLabel for="data" value="Data de compra" />
 						<p:calendar id="data" required="true"
@@ -437,11 +299,12 @@
 
 
 			<p:panelGrid columns="2" columnClasses="ui-grid-col-5, ui-grid-col-7"
-				layout="grid" styleClass="ui-panelgrid-blank" style="box-sizing: border-box;">
+				layout="grid" styleClass="ui-panelgrid-blank"
+				style="box-sizing: border-box;">
 
 				<!-- COLUNA 1: Upload -->
 				<p:outputPanel style="box-sizing: border-box;">
-					<p:fileUpload style="box-sizing: border-box;"
+					<p:fileUpload styleClass="fileUpload"
 						fileUploadListener="#{documentoBean.handleFileUpload}"
 						mode="advanced" dragDropSupport="true" fileLimit="3"
 						update="painelPrevia msgDialog" sizeLimit="5242880"
@@ -459,8 +322,7 @@
 				</p:outputPanel>
 
 				<!-- COLUNA 2: Prévia do Documento -->
-				<p:outputPanel id="painelPrevia"
-					style="border: 1px solid #ccc; height: 300px; width: 100%; display: flex; align-items: center; justify-content: center; background: #f9f9f9; overflow: hidden;">>
+				<p:outputPanel id="painelPrevia" styleClass="panelVerArquivo">
 
 					<!-- Mensagem inicial -->
 					<h:outputText value="Nenhum documento selecionado"
@@ -468,19 +330,18 @@
 
 					<!-- Prévia se for PDF (layout="block" cria uma <div> com 100% de largura) -->
 					<h:panelGroup layout="block" rendered="#{documentoBean.isPdf()}"
-						style="width: 100%; height: 100%;">
+						styleClass="docPdf">
 						<embed src="#{documentoBean.arquivoBase64}" type="application/pdf"
 							width="100%" height="100%" />
 					</h:panelGroup>
 
 					<!-- Prévia se for Imagem -->
 					<h:graphicImage value="#{documentoBean.arquivoBase64}"
-						rendered="#{documentoBean.isImagem()}"
-						style="max-width: 100%; max-height: 440px; object-fit: contain;" />
+						rendered="#{documentoBean.isImagem()}" styleClass="docImagem" />
 
 					<!-- Prévia se for TXT -->
 					<h:panelGroup layout="block" rendered="#{documentoBean.isTexto()}"
-						style="width: 100%; height: 100%; overflow: auto; padding: 10px; text-align: left;">
+						styleClass="docImagem">
 						<pre style="white-space: pre-wrap; margin: 0;">#{documentoBean.conteudoTexto}</pre>
 					</h:panelGroup>
 

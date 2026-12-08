@@ -5,28 +5,41 @@
 	xmlns:p="http://primefaces.org/ui">
 
 <h:head>
+
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="global.css" />
+		<h:outputStylesheet library="css" name="index.css" />
+	</f:facet>
+
 	<title>Teste PrimeFaces 5.2</title>
 </h:head>
 
 <h:body>
 
-	<p:panel header="Login" style="width: 650px; margin: 50px auto;">
+	<p:panel header="Orçamento Familiar"
+		style="width: 500px; margin: 50px auto; justify-content: Center;">
 
-		<div class="divDialog" style="margin: 0px 0px 10px 0px ;">
-			<p:outputLabel for="usuario" value="Usuario" />
-			<p:inputText id="usuario"  required="true"
-				requiredMessage="Digite o Usuario!" />
 
-		</div>
-		<div class="divDialog">
-			<p:outputLabel for="senha" value="Senha" />
-			<p:password id="senha" required="true"
-				requiredMessage="Digite a senha!" />
-		</div>
-		
-		<br />
+		<h:form styleClass="formLogin">
+			
+				<div class="divDialogLogin">
+					<p:outputLabel for="usuario" value="Usuario " />
+					<p:inputText id="usuario" required="true" 
+						requiredMessage="Digite o Usuario!"/>
 
-			<p:commandButton value="Entrar" action="lancamentos?faces-redirect=true"/>
+				</div>
+				<div class="divDialogLogin">
+					<p:outputLabel for="senha" value="Senha" />
+					<p:password id="senha" required="true"
+						requiredMessage="Digite a senha!" />
+				</div>
+			
+
+			<br />
+
+			<p:commandButton value="Entrar"
+				action="lancamentos?faces-redirect=true" />
+		</h:form>
 	</p:panel>
 
 </h:body>
