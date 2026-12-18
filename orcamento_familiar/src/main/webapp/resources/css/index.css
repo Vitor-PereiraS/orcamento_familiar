@@ -1,0 +1,14 @@
+@charset "ISO-8859-1";
+
+.divDialogLogin{
+	display: flex !important;
+	width:100%;
+	flex-direction: column !important;
+	box-sizing: border-box !important;
+	gap: 5px !important;
+}
+
+.formLogin{
+	
+	box-sizing: border-box !important;
+}

@@ -7,28 +7,46 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.persistence.Column;
+import javax.persistence.Convert;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
+import javax.persistence.Table;
+
+import converter.SimNaoConverter;
 
 @Entity
+@Table(name = "TB_USUARIO")
 public class Usuario implements Serializable{
 
 	private static final long serialVersionUID = 1L;
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "usuario_seq_gen")
-	@SequenceGenerator(name = "usuario_seq_gen", sequenceName = "usuario_id", allocationSize = 1)
+	@SequenceGenerator(name = "usuario_seq_gen", sequenceName = "SQ_USUARIO", allocationSize = 1)
+	@Column(name = "ID_USUARIO")
 	private Long id;
+	@Column(name = "NM_USUARIO")
 	private String nome;
+	@Column(name = "DS_LOGIN")
 	private String login;
+	@Column(name = "DS_SENHA_HASH")
 	private String senha;
+	
+	@Convert(converter = SimNaoConverter.class)
+	@Column(name = "FL_ATIVO")
 	private boolean ativo;
+	@Column(name = "DT_CRIACAO")
 	private LocalDateTime dataCriacao;
 	
+	@OneToMany(mappedBy = "usuario")
 	private List<Lancamento> lancamentos = new ArrayList<>();
+	
+	public Usuario() {}
 	
 	public Usuario(String nome, String login, String senha) {
 		super();

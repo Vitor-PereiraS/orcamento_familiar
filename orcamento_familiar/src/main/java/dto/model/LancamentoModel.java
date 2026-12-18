@@ -24,6 +24,8 @@ public class LancamentoModel implements Serializable{
 	private BigDecimal valor;
 	private String descricao;
 	
+	public LancamentoModel() {}
+	
 	public LancamentoModel(String titulo, NaturezaEnum natureza, FormaPagamentoEnum forma, EscopoEnum escopo,
 			UsuarioModel usuario, BigDecimal valor, String descricao) {
 		super();

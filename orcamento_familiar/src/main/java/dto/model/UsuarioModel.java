@@ -20,6 +20,9 @@ public class UsuarioModel implements Serializable {
 	
 	private List<LancamentoModel> lancamentos = new ArrayList<>();
 	
+	public UsuarioModel() {
+		// TODO Auto-generated constructor stub
+	}
 	public UsuarioModel(String nome, String login, String senha) {
 		this.nome = nome;
 		this.login = login;
@@ -27,6 +30,7 @@ public class UsuarioModel implements Serializable {
 		this.ativo = true;
 		this.dataCriacao = LocalDateTime.ofInstant(Instant.now(), ZoneId.of("America/Sao_Paulo"));
 	}
+
 
 	@Override
 	public int hashCode() {

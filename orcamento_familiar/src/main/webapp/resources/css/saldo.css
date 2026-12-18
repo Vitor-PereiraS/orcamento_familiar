@@ -1,0 +1,90 @@
+.formPrincipal {
+	width: 100%;
+	border: 2px solid #cccccc;
+	border-radius: 5px;
+	padding: 10px;
+	box-sizing: border-box;
+}
+
+.painelSaldoGeral {
+	width: 100%;
+	border: 2px solid #cccccc;
+	border-radius: 5px;
+	padding: 10px;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(2, 1fr);
+	box-sizing: border-box;
+	margin-bottom: 10px;
+}
+
+.painelSaldofilhos {
+	display: flex;
+	flex-direction: column;
+}
+
+.painelUsuarioGeral {
+	width: 100%;
+	padding: 10px;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(2, 1fr);
+	box-sizing: border-box;
+}
+
+.painelUsuarioGeral {
+	width: 100%;
+	padding: 10px;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(2, 1fr);
+	box-sizing: border-box;
+}
+
+.painelUsuarioFilhos {
+	display: flex;
+	flex-direction: column;
+	border: 2px solid #cccccc;
+	border-radius: 5px;
+	padding: 10px;
+	gap: 5px;
+}
+
+.divPainelUsuarioFilhos {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+/* Estilo do fundo cinza da barra */
+.barra-limite.ui-progressbar {
+	height: 14px;
+	background: #e2e2df !important;
+	border: none !important;
+	border-radius: 999px !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+	overflow: hidden;
+}
+
+/* Estilo do preenchimento azul arredondado */
+.barra-limite .ui-progressbar-value {
+	background: #2f7ed8 !important;
+	border: none !important;
+	border-radius: 999px !important;
+	margin: 0 !important;
+	height: 100% !important;
+}
+
+/* Esconde o rótulo interno padrão do PrimeFaces */
+.barra-limite .ui-progressbar-label {
+	display: none !important;
+}
+
+/* Texto logo abaixo da barra */
+.texto-limite {
+	margin-top: 8px;
+	font-family: Arial, sans-serif;
+	font-size: 14px;
+	color: #555555;
+}
